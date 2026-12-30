@@ -1,0 +1,9 @@
+---
+upgrade:
+  - |
+    The pinned runtime dependencies have been updated to ``typer==0.29.1``
+    and ``tomlkit==0.15.3``.  This version of typer depends on pydantic,
+    which is now pinned to ``pydantic==2.14.4``.
+  - |
+    ``click`` is no longer a dependency.  Typer has vendored click since
+    0.26.0, so the click pin is no longer needed.
