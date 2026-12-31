@@ -11,3 +11,10 @@ updates:
     versioning-strategy: increase
     schedule:
       interval: "quarterly"
+    ignore:
+      # typer 0.29.2 and later require Python 3.11.  When raising the
+      # minimum Python version, move this bound to the first typer
+      # release that drops support for the new minimum, or remove the
+      # rule if there is no such release.
+      - dependency-name: "typer"
+        versions: [">=0.29.2"]
