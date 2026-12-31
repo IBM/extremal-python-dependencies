@@ -12,7 +12,6 @@
 import pytest  # pylint: disable=import-error
 from typer.testing import CliRunner
 
-
 SAMPLE_PYPROJECT = """\
 [build-system]
 requires = ["hatchling>=1.0", "hatch-vcs~=0.3"]

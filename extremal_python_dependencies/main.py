@@ -9,19 +9,17 @@
 
 """Main code for extremal-python-dependencies."""
 
-import re
 import configparser
-from typing import List
+import re
 
 import tomlkit
 import typer
-
 
 # https://peps.python.org/pep-0508/#names
 _name_re = re.compile(r"^([A-Z0-9][A-Z0-9._-]*[A-Z0-9])", re.IGNORECASE)
 
 
-def mapfunc_replace(replacements: List[str]):
+def mapfunc_replace(replacements: list[str]):
     """Use the provided version(s) of certain packages."""
     d: dict[str, str] = {}
     for r in replacements:
@@ -147,7 +145,7 @@ def pin_dependencies_to_minimum(inplace: bool = False):
 
 
 @app.command()
-def pin_dependencies(replacements: List[str], inplace: bool = False):
+def pin_dependencies(replacements: list[str], inplace: bool = False):
     """Pin dependencies in `pyproject.toml` to the provided versions."""
     _pin_dependencies(mapfunc_replace(replacements), inplace)
 
