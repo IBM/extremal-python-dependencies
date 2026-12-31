@@ -1,0 +1,5 @@
+---
+upgrade:
+  - |
+    Python 3.10 is no longer supported, as it is end-of-life.  Python 3.11
+    is now the minimum supported version.
