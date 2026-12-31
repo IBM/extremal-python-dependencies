@@ -16,19 +16,18 @@ classifiers = [
     "Operating System :: MacOS",
     "Operating System :: POSIX :: Linux",
     "Operating System :: Microsoft :: Windows",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
 ]
 
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 dependencies = [
-    "tomlkit==0.15.1",
-    "typer==0.19.1",
-    "click==8.4.2",
+    "tomlkit==0.15.3",
+    "typer==0.34.0",
+    "pydantic==2.14.4",
 ]
 
 [project.optional-dependencies]
@@ -63,7 +62,7 @@ testpaths = ["test"]
 fail_under = 100
 
 [tool.pylint.main]
-py-version = "3.10"
+py-version = "3.11"
 disable = [
     "missing-function-docstring",
 ]
