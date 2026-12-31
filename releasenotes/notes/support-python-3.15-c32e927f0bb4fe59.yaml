@@ -1,0 +1,6 @@
+---
+other:
+  - |
+    Python 3.15 is now officially supported and tested in continuous
+    integration.  No code changes were necessary, so older releases are
+    expected to work on Python 3.15 too.
