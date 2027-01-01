@@ -36,7 +36,7 @@ dev = [
     "extremal-python-dependencies[test,lint]",
 ]
 test = [
-    "pytest>=9.1.1",
+    "pytest>=9.2.0",
 ]
 style = [
     "ruff==0.16.9",
