@@ -57,4 +57,12 @@ Each of the above patterns can be used in a CI script.
 ## Similar tools
 
 - [requirements-builder](https://requirements-builder.readthedocs.io/): builds requirements from a `setup.py` file instead of a `pyproject.toml` file
-- [uv](https://docs.astral.sh/uv/)'s [`--resolution` strategies](https://docs.astral.sh/uv/concepts/resolution/#resolution-strategy): `lowest-direct` installs the lowest compatible versions of direct dependencies (similar to the `pin-dependencies` pattern above), while `lowest` extends this to transitive dependencies as well — addressing a [caveat](#caveats) of this tool. If `extremal-python-dependencies` does not meet your needs, `uv` may.
+- [uv](https://docs.astral.sh/uv/)'s [`--resolution` strategies](https://docs.astral.sh/uv/concepts/resolution/#resolution-strategy): `lowest-direct` installs the lowest compatible versions of direct dependencies, while `lowest` extends this to transitive dependencies as well — addressing a [caveat](#caveats) of this tool. See [below](#comparison-with-uv) for how the two differ.
+
+### Comparison with uv
+
+`uv pip install --resolution lowest-direct` covers similar ground to `pin-dependencies-to-minimum`, and `uv pip install --override` covers similar ground to `pin-dependencies`.  As of uv 0.13, the minimum-version approaches differ in the following ways:
+
+- **Build requirements:** `pin-dependencies-to-minimum` also pins `build-system.requires` to its minimum versions.  uv's resolution strategy does not apply to build requirements, which still resolve to their latest versions.
+- **Strictness:** `pin-dependencies-to-minimum` turns each lower bound into an exact `==` pin, so the install fails if a declared minimum cannot be installed.  uv's `lowest-direct` instead selects the lowest version that resolves, which may be above the declared minimum.  In that case, the tests pass without having exercised the declared minimum.
+- **Dependencies without a lower bound:** `pin-dependencies-to-minimum` leaves these unchanged, so they resolve to their latest versions.  uv's `lowest-direct` selects the oldest available release.
